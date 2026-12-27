@@ -1,35 +1,416 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contos Infantis</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #fdf6e3;
-            color: #333;
-            text-align: center;
-            padding: 50px 20px;
-        }
-        h1 {
-            color: #d9534f;
-        }
-        .conto {
-            background: white;
-            max-width: 600px;
-            margin: 20px auto;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#183e39">
+<meta name="description" content="Contos Infantil 123: um mundo mágico de histórias, músicas e aventuras infantis!">
+<title>Contos Infantil 123 | Floresta Encantada</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --verde: #183e39;
+  --verde-claro: #78c99a;
+  --amarelo: #ffdf75;
+  --rosa: #ff9db6;
+  --creme: #fff8e8;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Nunito', sans-serif;
+  color: #26433b;
+  background: var(--creme);
+  overflow-x: hidden;
+}
+
+header {
+  background: rgba(17, 54, 48, .95);
+  color: white;
+  padding: 15px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  position: relative;
+  z-index: 5;
+}
+
+.logo {
+  font-family: 'Baloo 2', cursive;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+  font-weight: 800;
+}
+
+nav a:hover { color: var(--amarelo); }
+
+.hero {
+  min-height: 620px;
+  padding: 65px 20px 90px;
+  text-align: center;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 5%, #8ed8bb 0, transparent 35%),
+    linear-gradient(180deg, #327d68, #17443c 75%, #102e2b);
+}
+
+.hero h1 {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(38px, 7vw, 70px);
+  line-height: 1.05;
+  margin: 20px auto 12px;
+  text-shadow: 0 5px 0 #173c34, 0 9px 18px #102c2a;
+  max-width: 850px;
+}
+
+.hero p {
+  font-size: 19px;
+  max-width: 620px;
+  margin: 0 auto 25px;
+  line-height: 1.6;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--amarelo);
+  color: #493b19;
+  padding: 14px 27px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-weight: 900;
+  box-shadow: 0 6px 0 #bd963a, 0 10px 20px #102c2a66;
+  transition: .2s;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 0 #bd963a;
+}
+
+.forest {
+  max-width: 850px;
+  margin: 35px auto 0;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: clamp(8px, 4vw, 35px);
+  position: relative;
+  z-index: 2;
+}
+
+.character {
+  font-size: clamp(55px, 10vw, 100px);
+  filter: drop-shadow(0 12px 7px #061e1b77);
+  animation: float 3s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.character:nth-child(2) { animation-delay: .5s; }
+.character:nth-child(3) { animation-delay: 1s; }
+.character:nth-child(4) { animation-delay: 1.5s; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-18px) rotate(3deg); }
+}
+
+.firefly {
+  position: absolute;
+  color: #ffe98a;
+  font-size: 22px;
+  animation: sparkle 2s infinite alternate;
+}
+
+@keyframes sparkle {
+  from { opacity: .25; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.4); }
+}
+
+.cloud {
+  position: absolute;
+  font-size: 55px;
+  opacity: .75;
+  animation: cloud 18s linear infinite alternate;
+}
+
+@keyframes cloud {
+  from { transform: translateX(-30px); }
+  to { transform: translateX(60px); }
+}
+
+section {
+  padding: 65px 20px;
+  text-align: center;
+}
+
+.section-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(30px, 5vw, 43px);
+  color: #245c4a;
+  margin: 0 0 12px;
+}
+
+.intro {
+  max-width: 700px;
+  margin: 0 auto 35px;
+  line-height: 1.7;
+  font-size: 17px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 22px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.card {
+  background: white;
+  padding: 30px 20px;
+  border-radius: 25px;
+  box-shadow: 0 9px 0 #d9e9d7, 0 12px 25px #254c3915;
+  transition: .25s;
+}
+
+.card:hover { transform: translateY(-8px) rotate(-1deg); }
+
+.card .emoji { font-size: 55px; }
+
+.card h3 {
+  font-family: 'Baloo 2', cursive;
+  color: #28634f;
+  font-size: 24px;
+  margin: 8px 0;
+}
+
+.characters-section {
+  background: linear-gradient(135deg, #d8f3d8, #fff0ce);
+}
+
+.friends {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.friend {
+  background: white;
+  border-radius: 24px;
+  padding: 20px;
+  width: 155px;
+  box-shadow: 0 7px 0 #c4d9bd;
+}
+
+.friend span {
+  font-size: 65px;
+  display: block;
+}
+
+.friend strong {
+  display: block;
+  margin-top: 8px;
+  color: #285d4a;
+}
+
+.youtube {
+  background: linear-gradient(135deg, #ffb7c9, #ffe8a5);
+}
+
+.youtube-box {
+  background: white;
+  max-width: 680px;
+  margin: 25px auto 0;
+  padding: 35px 20px;
+  border-radius: 30px;
+  box-shadow: 0 10px 25px #583e2a20;
+}
+
+.youtube-icon {
+  font-size: 65px;
+  color: #e52d27;
+}
+
+.youtube .btn {
+  background: #e52d27;
+  color: white;
+  box-shadow: 0 6px 0 #a91e1a;
+}
+
+footer {
+  background: #143a34;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+  line-height: 1.8;
+}
+
+footer a { color: var(--amarelo); }
+
+@media(max-width:600px) {
+  header { justify-content: center; text-align: center; }
+  nav { width: 100%; }
+  nav a { margin: 0 6px; font-size: 14px; }
+  .hero { min-height: 560px; padding-top: 55px; }
+  .forest { margin-top: 45px; }
+  section { padding: 48px 16px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
 </head>
+
 <body>
-    <h1>Bem-vindo aos Contos Infantis</h1>
-    <div class="conto">
-        <h2>O Pequeno Explorador</h2>
-        <p>Era uma vez um menino curioso que adorava descobrir novas histórias todos os dias...</p>
+
+<header>
+  <div class="logo">🌟 Contos Infantil 123</div>
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#aventuras">Aventuras</a>
+    <a href="#personagens">Turminha</a>
+    <a href="#youtube">YouTube</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+
+  <div class="cloud" style="top:45px;left:8%">☁️</div>
+  <div class="cloud" style="top:100px;right:8%">☁️</div>
+  <div class="firefly" style="top:30%;left:18%">✦</div>
+  <div class="firefly" style="top:48%;right:15%">✧</div>
+  <div class="firefly" style="top:20%;right:30%">✨</div>
+
+  <h1>Bem-vindos à Floresta Encantada!</h1>
+
+  <p>
+    Um mundo mágico onde a imaginação ganha vida!
+    Venha descobrir histórias, músicas e aventuras
+    com amigos muito especiais.
+  </p>
+
+  <a class="btn" href="#aventuras">✨ Explorar aventuras</a>
+
+  <div class="forest" aria-label="Personagens da floresta">
+    <div class="character">🦊</div>
+    <div class="character">🐻</div>
+    <div class="character">🐰</div>
+    <div class="character">🦋</div>
+  </div>
+</section>
+
+<section id="aventuras">
+  <h2 class="section-title">Um mundo de diversão!</h2>
+  <p class="intro">
+    Prepare-se para entrar em um universo cheio de descobertas,
+    amizade, alegria e muita imaginação!
+  </p>
+
+  <div class="cards">
+    <article class="card">
+      <div class="emoji">📖</div>
+      <h3>Contos encantados</h3>
+      <p>Histórias mágicas para despertar a imaginação.</p>
+    </article>
+
+    <article class="card">
+      <div class="emoji">🎵</div>
+      <h3>Música e diversão</h3>
+      <p>Canções alegres para cantar e dançar.</p>
+    </article>
+
+    <article class="card">
+      <div class="emoji">🌈</div>
+      <h3>Aprender brincando</h3>
+      <p>Descobertas divertidas em cada aventura.</p>
+    </article>
+  </div>
+</section>
+
+<section class="characters-section" id="personagens">
+  <h2 class="section-title">Conheça nossa turminha!</h2>
+  <p class="intro">
+    Amigos inseparáveis que adoram explorar a floresta
+    e viver grandes aventuras juntos.
+  </p>
+
+  <div class="friends">
+    <div class="friend">
+      <span>🦊</span>
+      <strong>Fifi, a raposinha</strong>
     </div>
+    <div class="friend">
+      <span>🐻</span>
+      <strong>Bento, o ursinho</strong>
+    </div>
+    <div class="friend">
+      <span>🐰</span>
+      <strong>Lili, a coelhinha</strong>
+    </div>
+    <div class="friend">
+      <span>🦋</span>
+      <strong>Bela, a borboleta</strong>
+    </div>
+  </div>
+</section>
+
+<section class="youtube" id="youtube">
+  <h2 class="section-title">Nossa aventura continua no YouTube!</h2>
+
+  <div class="youtube-box">
+    <div class="youtube-icon">▶️</div>
+    <h3>Contos Infantil 123</h3>
+    <p>
+      Venha assistir aos nossos vídeos, conhecer novas histórias
+      e cantar com a turminha!
+    </p>
+    <a class="btn"
+       href="https://www.youtube.com/@contosinfantil123"
+       target="_blank"
+       rel="noopener noreferrer">
+       ▶ Assistir ao canal
+    </a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>🌳 Contos Infantil 123 🌟</strong>
+  <br>
+  Um mundo de sonhos, histórias e imaginação!
+  <br>
+  <a href="https://www.youtube.com/@contosinfantil123"
+     target="_blank" rel="noopener noreferrer">
+     Conheça nosso canal
+  </a>
+  <br>
+  © 2026 Contos Infantil 123
+</footer>
+
 </body>
 </html>
